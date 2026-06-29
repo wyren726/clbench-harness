@@ -1,0 +1,33 @@
+type: tool
+name: SearchContext
+description: >-
+  Find the most relevant sections of the full conversation context for a given
+  query. Uses intelligent search (BM25) — NOT simple keyword matching.
+
+  The context is automatically indexed at startup. Just describe in natural
+  language what you're looking for, and this tool returns the most relevant
+  text chunks with their line ranges.
+
+  IMPORTANT: This is usually the ONLY search you need. Read the returned chunks
+  carefully — they contain the exact information to answer the question. You
+  rarely need to call this more than twice for a single question.
+
+  Examples of good queries:
+  - "which games did the player lose and what were their stats"
+  - "hand history where Hero went all-in pre-flop"
+  - "Athene Ascent Pro 7 accumulation value and features"
+skill_description: "Use SearchContext to find relevant information by describing what you need in natural language. One query usually suffices — the search is smart, not keyword-based."
+input_schema:
+  type: object
+  properties:
+    query:
+      type: string
+      description: Natural language description of what you're looking for. Be specific about what information you need.
+    top_k:
+      type: integer
+      default: 5
+      description: Number of most relevant sections to return (default 5, max 10)
+  required:
+    - query
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

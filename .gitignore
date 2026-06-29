@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+*.env
+
+# Output
+output/
+out/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Checkpoints and diagnostics (generated at runtime)
+checkpoint*.json
+diagnostics*.json
+
+# Predictions (large generated files)
+*_predictions*.jsonl
+
+# Config with secrets (use config/ instead)
+harness/clbench_agent.yaml
+harness/clbench_baseline.yaml

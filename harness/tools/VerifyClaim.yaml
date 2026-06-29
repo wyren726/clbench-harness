@@ -1,0 +1,23 @@
+type: tool
+name: VerifyClaim
+description: >-
+  Check whether a factual claim is supported by evidence in the full
+  conversation context. Returns VERIFIED (all key terms found), NOT FOUND
+  (no terms found), or PARTIAL (some terms found, some missing).
+
+  The context is automatically available — you do NOT need to provide any text.
+  Just provide the 'claim' you want to verify.
+
+  Use this before finalizing your answer — verify that every factual
+  statement you make can be traced back to the original context.
+skill_description: "Use VerifyClaim to check whether your factual statements are backed by the context. Always verify critical claims before outputting them."
+input_schema:
+  type: object
+  properties:
+    claim:
+      type: string
+      description: The factual claim to verify (a single sentence)
+  required:
+    - claim
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

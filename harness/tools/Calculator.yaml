@@ -1,0 +1,21 @@
+type: tool
+name: Calculator
+description: >-
+  Safely evaluate a mathematical expression. Supports +, -, *, /, //, **, %, 
+  and functions abs(), round(), min(), max(), sum(), sqrt().
+  
+  Use this tool for ANY calculation — do NOT compute numbers yourself.
+  Always prefer this tool over mental arithmetic.
+skill_description: "When you need to perform any arithmetic or mathematical calculation, use Calculator to get an exact result."
+input_schema:
+  type: object
+  properties:
+    expression:
+      type: string
+      description: >-
+        The mathematical expression to evaluate. Examples: "2 + 3 * 4",
+        "sum([10, 20, 30])", "round(3.14159, 2)", "sqrt(144)"
+  required:
+    - expression
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

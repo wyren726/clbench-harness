@@ -1,0 +1,26 @@
+type: tool
+name: ExtractQuotes
+description: >-
+  Extract exact quotes from the full conversation context that contain a given
+  topic or keyword. Returns line numbers and verbatim text — no paraphrasing.
+
+  The context is automatically available — you do NOT need to provide any text.
+  Just specify the 'topic' you want quotes about.
+
+  Use this when the task asks for "exact quotes", "verbatim", or precise
+  citations from the original context.
+skill_description: "Use ExtractQuotes to pull exact verbatim quotes from the context. Essential when tasks require 'exact quotes' or precise citations."
+input_schema:
+  type: object
+  properties:
+    topic:
+      type: string
+      description: The topic or keyword to find quotes about
+    max_quotes:
+      type: integer
+      default: 10
+      description: Maximum number of quotes to return
+  required:
+    - topic
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

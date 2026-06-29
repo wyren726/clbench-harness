@@ -1,0 +1,22 @@
+type: tool
+name: CountItems
+description: >-
+  Count the number of occurrences matching a pattern in the full conversation
+  context. Returns the total count plus a list of unique matched items.
+
+  The context is automatically available — you do NOT need to provide any text.
+  Just specify the 'pattern' you want to count.
+
+  Use this when you need to know "how many" of something — counting manually
+  is error-prone and this tool is exact.
+skill_description: "Use CountItems to get exact counts of items matching a pattern in the context. Always use this for counting tasks — never rely on manual counting."
+input_schema:
+  type: object
+  properties:
+    pattern:
+      type: string
+      description: Regex pattern or keyword to count in the full context
+  required:
+    - pattern
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

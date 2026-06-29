@@ -1,0 +1,37 @@
+type: tool
+name: AggregateStats
+description: >-
+  Extract structured data from the context and perform aggregation (sum, avg,
+  count, min, max) with optional grouping. Handles JSON arrays, tables, and
+  key-value records automatically.
+
+  This tool replaces manual counting/averaging — instead of calling Calculator
+  dozens of times, use this ONCE with the fields you need.
+
+  Examples:
+  - "CS2 match stats grouped by hour, average hltvRating and kdRatio"
+  - "count sessions per player from the game log"
+  - "total kills by week from the LoL match data"
+
+  The context is automatically available — just describe what data to aggregate.
+skill_description: "Use AggregateStats to compute grouped statistics (sum/avg/count/min/max) from structured data in the context. One call replaces dozens of manual Calculator calls."
+input_schema:
+  type: object
+  properties:
+    data_description:
+      type: string
+      description: Natural language description of what data to find and aggregate. E.g. "CS2 player stats for each match", "LoL match history", "game sessions table"
+    fields:
+      type: string
+      description: Comma-separated list of field names to aggregate. Leave empty to auto-discover available fields. E.g. "hltvRating,kdRatio,dpr"
+    group_by:
+      type: string
+      description: Field name to group results by. Leave empty if no grouping needed. E.g. "hour", "week", "player_name"
+    operation:
+      type: string
+      default: avg
+      description: Aggregation operation — avg, sum, count, min, or max
+  required:
+    - data_description
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

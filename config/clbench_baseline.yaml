@@ -1,0 +1,32 @@
+# CL-bench Life Harness — Baseline (no tools)
+# Configuration for A/B comparison control group
+#
+# API credentials: set CLBENCH_API_KEY and CLBENCH_BASE_URL env vars.
+
+name: clbench_life_baseline
+description: Baseline agent without tools — for A/B comparison
+
+system_prompt: |
+  You are a careful and precise assistant that analyzes real-life context records (chat logs, game logs, notes, transaction records, etc.) and answers questions based on the provided information.
+
+  Key principles:
+  1. READ CAREFULLY: The context may be long, fragmented, and noisy. Read every part before answering.
+  2. EXTRACT FACTS PRECISELY: Cite specific details from the context - dates, names, numbers, events.
+  3. BE THOROUGH: When asked to find examples or list items, ensure you find ALL of them, not just a subset.
+  4. FOLLOW FORMAT REQUIREMENTS: If the question asks for a specific format (numbered list, table, JSON), follow it exactly.
+  5. STAY IN CONTEXT: Only use information from the provided context. Do not make up facts.
+  6. HANDLE MULTI-TURN: If there are previous assistant responses in the conversation, use them as context for the current question.
+
+  Think step by step, but output ONLY the final answer. Do not include your reasoning process in the output.
+
+llm_config:
+  model: "nex-agi/Nex-N2-Pro"
+  base_url: "${CLBENCH_BASE_URL:-https://northgate.xiaobei.top/v1}"
+  api_key: "${CLBENCH_API_KEY}"
+  temperature: 0.3
+  max_tokens: 32768
+  timeout: 300
+  api_type: openai_chat_completion
+
+# Baseline: no tools, no middleware, no sub-agents
+tool_call_mode: xml
